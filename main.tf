@@ -75,7 +75,7 @@ resource "aws_security_group" "web" {
 
 resource "aws_instance" "lab" {
   ami                         = nonsensitive(data.aws_ssm_parameter.linux.value)
-  instance_type               = "t2.micro"
+  instance_type               = var.instance_type
   subnet_id                   = aws_subnet.public[0].id
   associate_public_ip_address = true
   vpc_security_group_ids      = [aws_security_group.web.id]
@@ -95,4 +95,10 @@ output "public_ip" {
 }
 output "url" {
   value = "http://${aws_instance.lab.public_ip}"
+}
+
+variable "instance_type" {
+  description = "EC2 instance type for the lab"
+  type        = string
+  default     = "t2.micro"
 }

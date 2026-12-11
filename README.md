@@ -17,3 +17,10 @@ ssh -i ~/.ssh/aws-lab-ec2 "ec2-user@$(terraform output -raw public_ip)"
 ## Видалення ресурсів
 
 Після демонстрації виконайте `terraform destroy` у цьому каталозі. Виконуйте команду лише для стану цього навчального проєкту.
+
+Для акаунта Free plan, який відхиляє `t2.micro`, використайте `terraform apply -var=instance_type=t3.micro` після перевірки доступності типу в обраному регіоні.
+
+## Підтвердження роботи
+
+- [Браузер](evidence/browser.png)
+- [SSH і статус HTTP-сервера](evidence/ssh.png)
